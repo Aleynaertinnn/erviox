@@ -1,0 +1,12 @@
+node_modules
+.nuxt
+.output
+.strapi
+.cache
+.tmp
+dist
+build
+.env
+*.log
+public/uploads/*
+!public/uploads/.gitkeep

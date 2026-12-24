@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#ffe3bb"/><stop offset="1" stop-color="#e45b29"/>
+    </linearGradient>
+    <linearGradient id="hair" x2=".3" y2="1">
+      <stop stop-color="#482b29"/><stop offset="1" stop-color="#191620"/>
+    </linearGradient>
+  </defs>
+  <circle cx="48" cy="48" r="48" fill="url(#sky)"/>
+  <path fill="url(#hair)" d="M13 82C25 70 10 32 31 18C46 6 74 15 76 39Q76 67 86 80L64 91Z"/>
+  <path fill="#25232c" d="M10 98Q12 75 41 71H55Q84 74 87 98"/>
+  <path fill="#eb956b" d="M39 56V73Q48 86 59 73L57 55"/>
+  <path fill="#bd6348" d="M39 61Q44 74 58 71L57 56Z"/>
+  <path fill="#ffc29a" d="M29 44Q26 41 24 46Q24 55 31 55C36 72 60 76 66 55Q74 49 69 43L66 44Q60 41 55 30Q47 40 29 44"/>
+  <path fill="none" stroke="#42252a" stroke-width="2.4" stroke-linecap="round" d="M36 45Q39 43 42 44M54 44Q57 43 60 45M40 49v2M56 49v2"/>
+  <path fill="#d76b54" d="M48 49L46 55L50 55"/>
+  <path fill="white" d="M42 58Q48 60 55 58Q49 67 42 58"/>
+  <path stroke="#121217" stroke-width="4" fill="none" d="M21 48C16 2 80 2 76 48M75 54Q74 64 59 64"/>
+  <rect x="17" y="41" width="10" height="19" rx="5" fill="#272735"/>
+  <rect x="69" y="41" width="10" height="19" rx="5" fill="#272735"/>
+  <rect x="55" y="61" width="10" height="5" rx="2.5" fill="#17171c"/>
+  <path stroke="#ff773b" stroke-width="3" stroke-linecap="round" d="M75 47v6M20 47v6"/>
+</svg>

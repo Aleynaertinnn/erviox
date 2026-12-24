@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '../../../packages/design-tokens/theme.css';
+
+@theme {
+  --breakpoint-wide: 50.0625rem;
+  --animate-sweep: sweep 4s linear infinite;
+  --animate-appear: appear 0.35s ease;
+  --animate-drag: drag 2s ease-in-out;
+  --animate-reveal: reveal 0.45s ease-out;
+  --animate-enter: enter linear both;
+  @keyframes sweep {
+    to {
+      stroke-dashoffset: -100;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+  }
+  @keyframes drag {
+    from {
+      left: 10%;
+      top: 15%;
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0.2;
+      transform: translateY(20px);
+    }
+  }
+}

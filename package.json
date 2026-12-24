@@ -1,0 +1,14 @@
+{
+  "name": "erviox",
+  "private": true,
+  "packageManager": "pnpm@10.30.0",
+  "scripts": {
+    "dev": "npm --prefix apps/web run dev --",
+    "cms": "npm --prefix apps/cms run develop --",
+    "build": "npm --prefix apps/web run build --",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "lint": "npm --prefix apps/web run lint",
+    "format": "npm --prefix apps/web run format",
+    "format:check": "npm --prefix apps/web run format:check"
+  }
+}
