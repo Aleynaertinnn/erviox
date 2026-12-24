@@ -21,7 +21,12 @@ export default defineNuxtConfig({
   runtimeConfig: {
     strapiUrl: 'http://localhost:1337',
     strapiToken: '',
-    public: { whatsappNumber: '', contactEmail: 'hello@erviox.com', siteUrl: 'http://localhost:3000' },
+    public: {
+      contactPhone: '',
+      whatsappNumber: '',
+      contactEmail: 'hello@erviox.com',
+      siteUrl: 'http://localhost:3000',
+    },
   },
   i18n: {
     customRoutes: 'config',

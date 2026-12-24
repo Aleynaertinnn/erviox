@@ -1,6 +1,14 @@
 export const contactPath = { tr: '/tr/iletisim', en: '/en/contact' }
 export const contactCopy = {
   tr: {
+    label: 'İletişim',
+    direct: 'Doğrudan iletişime geçin',
+    phone: 'Telefon',
+    email: 'E-posta',
+    chat: 'Sohbet başlatın',
+    soon: 'Yakında',
+    heroTitle: 'Birlikte neler yapabiliriz?',
+    intro: 'Birkaç adımda projenizi tanıyalım.',
     title: 'Birlikte ne geliştirelim?',
     description: 'Aklınızdaki projeyi birkaç adımda anlatın. Nereden başlayacağınıza birlikte karar verelim.',
     start: 'Projenizi başlatın',
@@ -21,6 +29,14 @@ export const contactCopy = {
     greeting: 'Merhaba Erviox,',
   },
   en: {
+    label: 'Contact',
+    direct: 'Get in touch directly',
+    phone: 'Phone',
+    email: 'Email',
+    chat: 'Start a conversation',
+    soon: 'Coming soon',
+    heroTitle: 'What can we build together?',
+    intro: 'Tell us about your project in a few steps.',
     title: 'What shall we build together?',
     description: 'Tell us about your project in a few steps. We’ll work out where to start together.',
     start: 'Start your project',
