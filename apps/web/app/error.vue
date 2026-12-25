@@ -9,7 +9,7 @@ import { blogIndexPath } from '~/data/blog'
 defineOptions({ name: 'ErvioxErrorPage' })
 const props = defineProps<{ error: NuxtError }>()
 const path = useRoute().path
-const locale = /^\/tr(\/|$)/.test(path) ? 'tr' : 'en'
+const locale = /^\/en(\/|$)/.test(path) ? 'en' : 'tr'
 const copy = errorCopy[locale]
 const code = props.error.statusCode || 500
 const home = '/' + locale

@@ -40,12 +40,12 @@ export default defineNuxtConfig({
       'services/[slug]': { tr: '/hizmetler/[slug]', en: '/services/[slug]' },
     },
     strategy: 'prefix',
-    defaultLocale: 'en',
+    defaultLocale: 'tr',
     detectBrowserLanguage: false,
     locales: [
       { code: 'en', language: 'en' },
       { code: 'tr', language: 'tr' },
     ],
   },
-  routeRules: { '/': { redirect: '/en' }, '/blog': { redirect: '/en/blog' } },
+  routeRules: { '/': { redirect: '/tr' }, '/blog': { redirect: '/tr/blog' } },
 })

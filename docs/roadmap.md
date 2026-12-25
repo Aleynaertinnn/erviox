@@ -1,6 +1,6 @@
 # Erviox geliştirme planı
 
-İngilizce varsayılan dildir. Aynı Strapi belgesinin dil sürümleri documentId ile eşleşir. Dil değiştirirken hedef dilin slug değeri kullanılır. Yayınlanmamış karşılıklar hreflang listesine eklenmez.
+Türkçe varsayılan dildir. Aynı Strapi belgesinin dil sürümleri documentId ile eşleşir. Dil değiştirirken hedef dilin slug değeri kullanılır. Yayınlanmamış karşılıklar hreflang listesine eklenmez.
 
 | Bölüm | Türkçe | İngilizce | Strapi |
 |---|---|---|---|

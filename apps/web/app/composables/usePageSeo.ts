@@ -18,7 +18,7 @@ export function usePageSeo(page: () => PageSeo) {
         ...['tr', 'en', 'x-default'].map((hreflang) => ({
           rel: 'alternate' as const,
           hreflang,
-          href: site + path(hreflang === 'tr' ? 'tr' : 'en'),
+          href: site + path(hreflang === 'en' ? 'en' : 'tr'),
         })),
       ],
     }
