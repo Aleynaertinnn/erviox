@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import CookiePreferences from '~/components/layout/CookiePreferences.vue'
+import FloatingContact from '~/components/layout/FloatingContact.vue'
 import SiteHeader from '~/components/layout/SiteHeader.vue'
 import ContactCard from '~/components/layout/ContactCard.vue'
 import FooterInvite from '~/components/layout/FooterInvite.vue'
@@ -24,5 +26,7 @@ const page = computed(() => getRouteBaseName(route))
       <FooterInvite />
     </template>
     <SiteFooter />
+    <CookiePreferences />
+    <FloatingContact v-if="page !== 'contact'" :key="route.fullPath" :home="page === 'index'" />
   </div>
 </template>

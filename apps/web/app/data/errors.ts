@@ -1,0 +1,33 @@
+export const errorCopy = {
+  tr: {
+    home: 'Ana sayfaya dön',
+    retry: 'Tekrar dene',
+    services: 'Hizmetler',
+    articles: 'Tüm yazılar',
+    contact: 'İletişim',
+    missing: ['Sayfayı bulamadık.', 'Bağlantı değişmiş veya sayfa kaldırılmış olabilir.'],
+    article: ['Yazıyı bulamadık.', 'Aradığınız yazı taşınmış veya yayından kaldırılmış olabilir.'],
+    service: ['Hizmeti bulamadık.', 'Güncel çözümlerimize hizmetler sayfasından ulaşabilirsiniz.'],
+    forbidden: [
+      'Bu sayfaya erişiminiz yok.',
+      'Erişim izniniz olması gerektiğini düşünüyorsanız bize ulaşın.',
+    ],
+    busy: ['Biraz bekleyin.', 'Kısa sürede çok fazla istek aldık. Biraz sonra tekrar deneyin.'],
+    unavailable: ['Geçici olarak hizmet veremiyoruz.', 'Lütfen birkaç dakika sonra yeniden deneyin.'],
+    failure: ['Sayfa yüklenemedi.', 'Beklenmedik bir sorun oluştu. Sayfayı yenileyin veya bize ulaşın.'],
+  },
+  en: {
+    home: 'Back to home',
+    retry: 'Try again',
+    services: 'Services',
+    articles: 'All articles',
+    contact: 'Contact',
+    missing: ['Page not found.', 'The link may have changed or the page may have been removed.'],
+    article: ['Article not found.', 'This article may have moved or been taken down.'],
+    service: ['Service not found.', 'Visit our services page to explore our current solutions.'],
+    forbidden: ['Access restricted.', 'If you think you should have access, please contact us.'],
+    busy: ['Please wait a moment.', 'We received too many requests in a short time. Please try again later.'],
+    unavailable: ['Temporarily unavailable.', 'Please try again in a few minutes.'],
+    failure: ['We couldn’t load this page.', 'Something went wrong. Refresh the page or get in touch.'],
+  },
+} as const

@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { BlogPost } from '~/data/blog'
 defineProps<{ post: BlogPost }>()
+const { externalImages } = useCookiePreferences()
 const failed = ref(false)
 const id = useId()
 </script>
 <template>
   <img
-    v-if="!failed"
+    v-if="externalImages && !failed"
+    referrerpolicy="no-referrer"
     :src="post.image"
     loading="lazy"
     alt=""

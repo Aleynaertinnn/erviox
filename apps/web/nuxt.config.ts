@@ -22,6 +22,8 @@ export default defineNuxtConfig({
     strapiUrl: 'http://localhost:1337',
     strapiToken: '',
     public: {
+      controllerName: '',
+      controllerAddress: '',
       contactPhone: '',
       whatsappNumber: '',
       contactEmail: 'hello@erviox.com',
@@ -31,6 +33,8 @@ export default defineNuxtConfig({
   i18n: {
     customRoutes: 'config',
     pages: {
+      'legal/[slug]': { tr: '/yasal/[slug]', en: '/legal/[slug]' },
+      packages: { tr: '/paketler', en: '/packages' },
       contact: { tr: '/iletisim', en: '/contact' },
       'services/index': { tr: '/hizmetler', en: '/services' },
       'services/[slug]': { tr: '/hizmetler/[slug]', en: '/services/[slug]' },
@@ -43,5 +47,5 @@ export default defineNuxtConfig({
       { code: 'tr', language: 'tr' },
     ],
   },
-  routeRules: { '/': { redirect: '/en' } },
+  routeRules: { '/': { redirect: '/en' }, '/blog': { redirect: '/en/blog' } },
 })

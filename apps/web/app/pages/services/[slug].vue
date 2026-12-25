@@ -18,7 +18,7 @@ definePageMeta({ key: (route) => route.path })
 const { locale } = useI18n()
 const route = useRoute()
 const service = services.find((item) => item[locale.value].slug === route.params.slug)
-if (!service) throw createError({ statusCode: 404, statusMessage: 'Service not found' })
+if (!service) throw createError({ statusCode: 404, statusMessage: 'Service not found', fatal: true })
 const key = service.en.slug
 const t = headings[locale.value]
 const detail = details[key][locale.value]

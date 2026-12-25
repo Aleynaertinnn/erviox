@@ -10,10 +10,15 @@ export type BlogPost = Record<Language, Article> & {
   art: 'brief' | 'store' | 'flow' | 'speed' | 'language' | 'handover' | 'integration'
   image: string
 }
+export const blogIndexPath = (lang: Language) => '/' + lang + '/blog'
 export const blogCopy = {
   tr: {
     title: 'Erviox Blog',
     description: 'Web, tasarım ve yazılım kararlarınıza yardımcı olacak kısa rehberler.',
+    featured: 'Öne çıkan yazı',
+    search: 'Yazılarda ara',
+    empty: 'Aramanızla eşleşen yazı bulunamadı.',
+    clear: 'Aramayı temizle',
     read: 'Yazıyı oku',
     back: 'Tüm yazılar',
     more: 'Diğer yazılar',
@@ -25,6 +30,10 @@ export const blogCopy = {
   en: {
     title: 'Erviox Blog',
     description: 'Short guides to help you make decisions about websites, design and software.',
+    featured: 'Featured article',
+    search: 'Search articles',
+    empty: 'No articles match your search.',
+    clear: 'Clear search',
     read: 'Read article',
     back: 'All articles',
     more: 'More articles',

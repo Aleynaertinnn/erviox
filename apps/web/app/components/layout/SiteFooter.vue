@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { cookieCopy } from '~/data/cookies'
+import { legalDocs, legalPath } from '~/data/legal'
+import { blogIndexPath } from '~/data/blog'
 import WhatsAppButton from '~/components/ui/WhatsAppButton.vue'
 import { contactPath } from '~/data/contact'
 import { about } from '~/data/about'
@@ -7,6 +10,7 @@ import { services, servicePath } from '~/data/services'
 import { footerCopy, socialLinks } from '~/data/footer'
 
 const { email, whatsapp } = useContactLinks()
+const { settingsOpen } = useCookiePreferences()
 const { locale } = useI18n()
 const copy = computed(() => footerCopy[locale.value])
 const languageLink = useLanguageLink()
@@ -26,7 +30,7 @@ const groups = computed(() => [
       { href: '/' + locale.value + '#about', label: about[locale.value].nav, icon: 'solar:layers-bold' },
       { href: '/' + locale.value + '#process', label: copy.value.process, icon: 'solar:route-bold' },
       { href: '/' + locale.value + '#faq', label: copy.value.faq, icon: 'solar:question-circle-bold' },
-      { href: '/' + locale.value + '#blog', label: 'Blog', icon: 'solar:book-2-bold' },
+      { href: blogIndexPath(locale.value), label: 'Blog', icon: 'solar:book-2-bold' },
       { href: contactPath[locale.value], label: copy.value.contact, icon: 'solar:chat-round-dots-bold' },
     ],
   },
@@ -83,6 +87,21 @@ const groups = computed(() => [
           </ul>
         </nav>
       </div>
+      <nav
+        :aria-label="locale === 'tr' ? 'Yasal sayfalar' : 'Legal pages'"
+        class="flex flex-wrap justify-center gap-x-6 pb-4 text-xs text-zinc-400"
+      >
+        <NuxtLink
+          v-for="doc in legalDocs"
+          :key="doc.en.slug"
+          :to="legalPath(doc, locale)"
+          class="py-3 hover:text-white"
+          >{{ doc[locale].title }}</NuxtLink
+        >
+        <button class="cursor-pointer py-3 hover:text-white" @click="settingsOpen = true">
+          {{ cookieCopy[locale].title }}
+        </button>
+      </nav>
       <div
         class="grid grid-cols-2 items-center gap-y-2 border-t border-white/8 py-5 text-xs sm:grid-cols-[1fr_auto_1fr]"
       >

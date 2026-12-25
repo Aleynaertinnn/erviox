@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const props = defineProps<{ items: readonly { question: string; answer: string }[]; compact?: boolean }>()
+const id = useId()
 const expanded = ref<number | null>(props.compact ? null : 0)
 </script>
 <template>
@@ -12,7 +13,7 @@ const expanded = ref<number | null>(props.compact ? null : 0)
             class="group flex w-full cursor-pointer items-center justify-between gap-4 text-left text-base font-medium tracking-tight text-[#c3c3ca] hover:text-white focus-visible:outline-2 focus-visible:outline-brand aria-expanded:text-white motion-safe:transition-colors wide:text-[17px]"
             :class="compact ? 'py-4' : 'py-5 wide:py-[22px]'"
             :aria-expanded="expanded === i"
-            :aria-controls="'faq-answer-' + i"
+            :aria-controls="id + '-' + i"
             @click="expanded = expanded === i ? null : i"
           >
             {{ item.question }}
@@ -25,7 +26,7 @@ const expanded = ref<number | null>(props.compact ? null : 0)
           </button>
         </h3>
         <div
-          :id="'faq-answer-' + i"
+          :id="id + '-' + i"
           :aria-hidden="expanded !== i"
           class="grid motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-300"
           :class="expanded === i ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'"

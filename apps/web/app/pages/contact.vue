@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { legalDocs, legalPath } from '~/data/legal'
 import ModulePicker from '~/components/services/software/ModulePicker.vue'
 import { packageCopy } from '~/data/webPackages'
 import FaqAccordion from '~/components/shared/FaqAccordion.vue'
@@ -188,6 +189,20 @@ usePageSeo(() => ({
               v-else-if="step === 4"
               class="mt-6 grid gap-5 text-sm sm:grid-cols-2 [&_label]:grid [&_label]:gap-2 [&_input]:rounded-xl [&_input]:border [&_input]:border-white/10 [&_input]:p-3 [&_input]:text-base [&_input]:outline-brand"
             >
+              <p class="text-sm leading-relaxed text-muted sm:col-span-2">
+                {{
+                  locale === 'tr'
+                    ? 'Bilgilerinizi paylaşmadan önce inceleyin'
+                    : 'Before sharing your details, review'
+                }}
+                <a
+                  target="_blank"
+                  rel="noopener"
+                  class="text-white underline underline-offset-4"
+                  :href="legalPath(legalDocs[1], locale)"
+                  >{{ legalDocs[1][locale].title }}</a
+                >
+              </p>
               <label
                 >{{ t.name
                 }}<input

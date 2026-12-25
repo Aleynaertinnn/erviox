@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { posts, blogCopy, blogPath } from '~/data/blog'
+import { posts, blogCopy, blogPath, blogIndexPath } from '~/data/blog'
 import BlogArt from '~/components/blog/BlogArt.vue'
 definePageMeta({ key: (route) => route.path })
 const route = useRoute()
 const { locale } = useI18n()
 const post = posts.find((item) => item[locale.value].slug === route.params.slug)
-if (!post) throw createError({ statusCode: 404, statusMessage: 'Article not found' })
+if (!post) throw createError({ statusCode: 404, statusMessage: 'Article not found', fatal: true })
 const article = post[locale.value]
 usePageSeo(() => ({
   title: article.title + ' — Erviox',
@@ -15,7 +15,7 @@ usePageSeo(() => ({
 </script>
 <template>
   <main class="mx-auto w-[90%] max-w-[760px] py-20">
-    <NuxtLink :to="'/' + locale + '#blog'" class="text-sm text-muted hover:text-white"
+    <NuxtLink :to="blogIndexPath(locale)" class="text-sm text-muted hover:text-white"
       >← {{ blogCopy[locale].back }}</NuxtLink
     >
     <article>

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/ui/SectionHeading.vue'
-import { posts, blogCopy, blogPath } from '~/data/blog'
+import { posts, blogCopy, blogPath, blogIndexPath } from '~/data/blog'
 import BlogArt from '~/components/blog/BlogArt.vue'
 import { Swiper, SwiperSlide } from 'swiper/vue'
 import { Autoplay, A11y, Mousewheel } from 'swiper/modules'
@@ -150,6 +150,13 @@ onUnmounted(() => dispose?.())
           ></Swiper
         >
       </div>
+    </div>
+    <div class="mt-9 text-center">
+      <NuxtLink
+        :to="blogIndexPath(locale)"
+        class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-5 py-3 text-sm hover:bg-white/10"
+        >{{ copy.back }}<Icon name="solar:arrow-right-bold" aria-hidden="true"
+      /></NuxtLink>
     </div>
   </section>
 </template>
