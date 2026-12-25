@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { servicesPath } from '~/data/services'
 import { about } from '~/data/about'
 import SiteButton from '~/components/ui/SiteButton.vue'
 const route = useRoute()
@@ -20,6 +21,10 @@ const links = computed(
     ] as const,
 )
 function update() {
+  if (route.path.startsWith(servicesPath[locale.value])) {
+    active.value = 'services'
+    return
+  }
   const bottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2
   if (route.path.includes('/blog/') || (bottom && document.getElementById('blog'))) {
     active.value = 'blog'
@@ -85,7 +90,7 @@ onUnmounted(() => {
         class="flex items-center gap-1.5 px-2 py-3 text-[#9c9c9d] hover:text-white motion-safe:transition-colors"
         v-for="[id, label] in links"
         :key="id"
-        :href="'/' + locale + '#' + id"
+        :href="id === 'services' ? servicesPath[locale] : '/' + locale + '#' + id"
         :aria-current="active === id ? 'location' : undefined"
         @click="open = false"
         >{{ label }}</a

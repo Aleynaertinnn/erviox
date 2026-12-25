@@ -32,6 +32,7 @@ export default defineNuxtConfig({
     customRoutes: 'config',
     pages: {
       contact: { tr: '/iletisim', en: '/contact' },
+      'services/index': { tr: '/hizmetler', en: '/services' },
       'services/[slug]': { tr: '/hizmetler/[slug]', en: '/services/[slug]' },
     },
     strategy: 'prefix',

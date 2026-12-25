@@ -1,5 +1,10 @@
 <script setup lang="ts">
 const styles = {
+  hero: {
+    title:
+      'mx-auto max-w-[10em] pb-2 text-[clamp(39px,min(8vw,10svh),100px)] leading-[1.02] tracking-[-.055em] [overflow-wrap:anywhere]',
+    description: 'mt-3 max-w-[56ch] text-base leading-relaxed text-zinc-300 sm:text-lg',
+  },
   section: {
     title: 'text-[clamp(34px,4.4vw,52px)] leading-[1.08] tracking-[-.045em]',
     description: 'mt-5 max-w-[60ch] text-base leading-[1.6] text-muted wide:text-lg',
@@ -38,7 +43,7 @@ withDefaults(
       :class="[
         styles[variant].title,
         {
-          'bg-linear-to-b from-white via-[#fff8f4] to-[#e3bca5] bg-clip-text text-transparent forced-colors:text-[CanvasText]':
+          'bg-linear-to-b from-white via-mist to-zinc-400 bg-clip-text text-transparent forced-colors:text-[CanvasText]':
             as === 'h1',
         },
       ]"

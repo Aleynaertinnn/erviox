@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import ModulePicker from '~/components/services/software/ModulePicker.vue'
+import { packageCopy } from '~/data/webPackages'
 import FaqAccordion from '~/components/shared/FaqAccordion.vue'
 import SectionHeading from '~/components/ui/SectionHeading.vue'
 import { contactFaq } from '~/data/contactFaq'
@@ -12,7 +14,8 @@ import DirectContact from '~/components/contact/DirectContact.vue'
 import ContactFlow from '~/components/contact/ContactFlow.vue'
 import BriefReview from '~/components/contact/BriefReview.vue'
 const { locale } = useI18n()
-const { step, t, selected, unsure, answers, questions, plan, profile, groups, summary } = useProjectBrief()
+const { modules, packages, step, t, selected, unsure, answers, questions, plan, profile, groups, summary } =
+  useProjectBrief()
 const heading = ref<HTMLElement>()
 const {
   copy,
@@ -108,6 +111,19 @@ usePageSeo(() => ({
                   />
                 </label>
               </div>
+              <label
+                v-for="pkg in packages.filter((item) => selected.includes(item.id) && !unsure)"
+                :key="pkg.id"
+                class="mb-4 flex flex-wrap items-center gap-3 text-sm"
+                >{{ pkg.choice }}
+                <select
+                  v-model="pkg.value"
+                  class="rounded-xl border border-white/15 bg-[#191a1e] p-3 text-white outline-brand"
+                >
+                  <option value="">{{ packageCopy[locale].none }}</option>
+                  <option v-for="name in pkg.names" :key="name" :value="name">{{ name }}</option>
+                </select></label
+              >
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <label class="flex min-h-11 cursor-pointer items-center gap-3 text-sm text-muted"
                   ><input
@@ -120,6 +136,7 @@ usePageSeo(() => ({
               </div>
             </template>
             <div v-else-if="step === 2" class="mt-5 grid gap-5">
+              <ModulePicker v-if="selected.includes('custom-software') && !unsure" v-model="modules" />
               <label v-for="q in questions" :key="q.id" class="grid gap-2 text-sm">
                 <span class="text-muted">{{ q.label }} · {{ t.optional }}</span>
                 {{ q.prompt }}

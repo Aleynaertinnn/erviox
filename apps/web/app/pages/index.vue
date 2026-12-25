@@ -1,24 +1,15 @@
 <script setup lang="ts">
+import { homeHero } from '~/data/homeHero'
 import HomeHero from '~/components/home/hero/HomeHero.vue'
 import HomeServices from '~/components/home/services/HomeServices.vue'
 import HomeAbout from '~/components/home/HomeAbout.vue'
 import HomeProcess from '~/components/home/HomeProcess.vue'
 
 const { locale } = useI18n()
-const tr = computed(() => locale.value === 'tr')
+const copy = computed(() => homeHero[locale.value])
 const { data: home } = await useFetch('/api/home', { query: { locale } })
-const title = computed(
-  () =>
-    home.value?.data?.title ||
-    (tr.value ? 'Size özel yazılım geliştiriyoruz.' : 'Custom software for your business.'),
-)
-const description = computed(
-  () =>
-    home.value?.data?.description ||
-    (tr.value
-      ? 'Ekibinizin kullandığı araçları birbirine bağlıyor, siparişten teslimata kadar tekrarlanan işleri otomatikleştiriyoruz.'
-      : 'We connect the tools your team uses and automate repetitive tasks from checkout to delivery.'),
-)
+const title = computed(() => home.value?.data?.title || copy.value.title)
+const description = computed(() => home.value?.data?.description || copy.value.description)
 usePageSeo(() => ({
   title: home.value?.data?.seoTitle || title.value + ' — Erviox',
   description: home.value?.data?.seoDescription || description.value,

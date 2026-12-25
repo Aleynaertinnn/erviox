@@ -2,6 +2,15 @@
 @import '../../../packages/design-tokens/theme.css';
 
 @theme {
+  --animate-trace: trace linear both;
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
   --breakpoint-wide: 50.0625rem;
   --animate-sweep: sweep 4s linear infinite;
   --animate-appear: appear 0.35s ease;

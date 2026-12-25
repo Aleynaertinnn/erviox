@@ -1,3 +1,34 @@
+export const servicesPath = { tr: '/tr/hizmetler', en: '/en/services' }
+export const servicesHero = {
+  tr: {
+    label: 'Hizmetler',
+    title: 'İşiniz için ne geliştirelim?',
+    description:
+      'Markanızı anlatan bir site, satış yapacağınız bir mağaza veya ekibinizin işini kolaylaştıran bir uygulama tasarlayalım.',
+  },
+  en: {
+    label: 'Services',
+    title: 'What can we build for you?',
+    description:
+      'Let’s create a website that tells your story, a store that sells your products or an app that simplifies your team’s work.',
+  },
+}
+
+export const webDesignHero = {
+  tr: {
+    title: 'Markanıza özel web tasarım',
+    description:
+      'Ziyaretçileriniz aradığını kolayca bulsun, size hızla ulaşsın. Her ekranda hızlı açılan web siteleri tasarlıyoruz.',
+    cta: 'Teklif alın',
+  },
+  en: {
+    title: 'Web design for your brand',
+    description:
+      'Give visitors a clear path to what they need. We design fast websites that work on every screen and make it easy to get in touch.',
+    cta: 'Request a quote',
+  },
+}
+
 export const services = [
   {
     drawing: 1,
@@ -6,11 +37,11 @@ export const services = [
       slug: 'web-tasarim',
       name: 'Web tasarım',
       description:
-        'Ziyaretçilerin aradığını kolayca bulduğu, telefon ve masaüstünde hızlı açılan siteler tasarlıyoruz. İçeriği ekibiniz kendi panelinden güncelleyebilir.',
+        'Ziyaretçilerin aradığını kolayca bulduğu, telefon ve masaüstünde hızlı açılan siteler tasarlıyoruz. CMS ile içeriklerinizi kendiniz güncelleyebilirsiniz.',
       scope: [
         'İçerik haritası ve sayfa akışları',
         'Mobil ve masaüstü arayüz tasarımı',
-        'CMS kurulumu ve editör eğitimi',
+        'CMS seçildiğinde panel kurulumu ve eğitimi',
       ],
     },
     en: {
@@ -21,7 +52,7 @@ export const services = [
       scope: [
         'Content mapping and user flows',
         'Mobile and desktop interface design',
-        'CMS setup and editor training',
+        'Dashboard setup and training with CMS',
       ],
     },
   },

@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import SectionHeading from '~/components/ui/SectionHeading.vue'
 import SiteButton from '~/components/ui/SiteButton.vue'
+import { homeHero } from '~/data/homeHero'
 import HeroLight from './HeroLight.vue'
 
 const { locale } = useI18n()
-const tr = computed(() => locale.value === 'tr')
+const copy = computed(() => homeHero[locale.value])
 defineProps<{ title: string; description: string }>()
 </script>
 
@@ -17,22 +18,19 @@ defineProps<{ title: string; description: string }>()
       <SectionHeading
         id="hero-title"
         as="h1"
+        variant="hero"
         :title="title"
         :description="description"
-        class="mx-auto mb-8 max-w-[540px]"
+        class="mx-auto mb-8 max-w-[980px]"
       />
       <div class="flex flex-col items-center gap-[clamp(32px,7vh,72px)]">
         <SiteButton href="#contact">
           <template #icon><Icon name="solar:chat-square-call-bold" size="18" aria-hidden="true" /></template>
-          {{ tr ? 'İhtiyacınızı anlatın' : 'Tell us what you need' }}
+          {{ copy.contact }}
         </SiteButton>
-        <SiteButton
-          variant="dark"
-          href="#services"
-          :subtitle="tr ? 'Web, e-ticaret, yazılım ve pazarlama' : 'Web, commerce, software and marketing'"
-        >
+        <SiteButton variant="dark" href="#services" :subtitle="copy.subtitle">
           <template #icon><Icon name="solar:layers-bold" size="27" color="var(--color-brand)" /></template>
-          {{ tr ? 'Çözümlerimizi inceleyin' : 'Explore our solutions' }}
+          {{ copy.services }}
         </SiteButton>
       </div>
     </div>

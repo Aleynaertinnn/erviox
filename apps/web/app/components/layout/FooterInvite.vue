@@ -2,9 +2,15 @@
 import SectionHeading from '~/components/ui/SectionHeading.vue'
 import WhatsAppButton from '~/components/ui/WhatsAppButton.vue'
 import SiteButton from '~/components/ui/SiteButton.vue'
+import { services } from '~/data/services'
 import { contactPath } from '~/data/contact'
-const { email, whatsapp, copy } = useContactLinks()
+const { whatsapp, copy } = useContactLinks()
 const { locale } = useI18n()
+const route = useRoute()
+const target = computed(() => {
+  const service = services.find((item) => item[locale.value].slug === route.params.slug)
+  return contactPath[locale.value] + (service ? '?service=' + service.en.slug : '')
+})
 </script>
 <template>
   <section
@@ -36,17 +42,17 @@ const { locale } = useI18n()
       class="mx-auto max-w-[840px]"
     />
     <div class="mt-8 flex flex-col items-center justify-center gap-x-6 gap-y-3 sm:flex-row sm:flex-wrap">
-      <SiteButton :href="contactPath[locale]" class="min-h-11! px-5!">
-        {{ copy.start }}<Icon name="solar:arrow-right-up-bold" size="17" aria-hidden="true" />
+      <SiteButton
+        :href="target"
+        variant="dark"
+        :subtitle="locale === 'tr' ? '5 adımda projenizi anlatın' : 'Describe your project in 5 steps'"
+      >
+        <template #icon
+          ><Icon name="solar:arrow-right-up-bold" size="25" color="var(--color-brand)" aria-hidden="true"
+        /></template>
+        {{ copy.start }}
       </SiteButton>
       <WhatsAppButton :href="whatsapp" />
-      <a
-        v-if="!whatsapp"
-        :href="'mailto:' + email"
-        class="flex min-h-10 items-center gap-2 text-sm text-zinc-300 hover:text-white"
-      >
-        <Icon name="solar:letter-bold" size="17" aria-hidden="true" class="text-muted" />{{ email }}
-      </a>
     </div>
   </section>
 </template>

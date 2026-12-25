@@ -3,8 +3,8 @@ import { contactCopy } from '~/data/contact'
 export function useContactLinks(message: () => string = () => '') {
   const { locale } = useI18n()
   const { contactEmail: email, whatsappNumber } = useRuntimeConfig().public
-  const number = whatsappNumber
-    .trim()
+  // Reserved example number for local previews only.
+  const number = (whatsappNumber.trim() || (import.meta.dev ? '12025550123' : ''))
     .replace(/[\s()-]/g, '')
     .replace(/^\+/, '')
   const copy = computed(() => contactCopy[locale.value])
